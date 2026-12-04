@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>복약 앱 기능 소개</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분한 발표 자료, 기능 설명 중심
+   IDEA: 발표장 화면을 손안에 — 영상과 그 옆의 목차
+   PICTURE: 기능 소개 영상 자체
+   COLOUR and TYPE: 앱의 짙은 초록과 크림, Noto Sans KR
+   LAYOUT: 제목 → 영상 → 기능별 바로가기 목록 */
+:root{color-scheme:light dark;--bg:light-dark(#f3eee6,#0e1210);--card:light-dark(#fffdf9,#171d1a);--ink:light-dark(#1d2420,#eef1ee);--soft:light-dark(#5d665f,#a3ada6);--line:light-dark(#e2dbcf,#28302b);--green:light-dark(#24684f,#5fbf93);--tint:light-dark(#e3efe8,#1c2c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+header{margin-bottom:20px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.lead{margin:0;color:var(--soft);font-size:16px}
+</style>
+<header>
+  <h1>복약 관리 앱 기능 소개</h1>
+  <p class="lead">약 등록부터 보호자 간 인수인계, 고령자 화면까지 주요 기능을 약 2분 영상으로 소개합니다.</p>
+</header>
+
+<style>
+.player{background:#000;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.hint{margin:10px 2px 0;color:var(--soft);font-size:14px}
+@media(min-width:700px){.hint{display:none}}
+</style>
+<div class="player">
+  <video id="v" src="video.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+</div>
+<p class="hint">휴대폰을 가로로 돌리거나 전체화면으로 보면 자막이 더 크게 보입니다.</p>
+
+<style>
+h2{font-size:20px;margin:36px 0 4px}
+.sub{margin:0 0 14px;color:var(--soft);font-size:14px}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:8px}
+.ch{width:100%;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;cursor:pointer;transition:background .2s,border-color .2s}
+.ch:hover{border-color:var(--green)}
+.ch:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ch.on{background:var(--tint);border-color:var(--green)}
+.t{flex:none;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;width:2.6em}
+.tag{flex:none;font-size:12px;color:var(--green);border:1px solid var(--green);border-radius:99px;padding:1px 9px}
+.name{font-weight:500;font-size:15px;line-height:1.35}
+footer{margin-top:28px;color:var(--soft);font-size:13px}
+</style>
+<h2>기능별로 보기</h2>
+<p class="sub">항목을 누르면 해당 장면부터 재생됩니다.</p>
+<ol id="list"></ol>
+<footer>영상 속 이름과 약 정보는 시연용 예시입니다.</footer>
+
+</div>
+<script>
+{
+const C=[[0,"함께","가족 코드로 구성원 연결"],[6.67,"보호자","약봉투 촬영으로 약 등록"],[16.0,"보호자","인식된 글자 선택 입력"],[22.67,"보호자","복용 정보 상세 설정"],[31.17,"보호자","복약 시간 알림 설정"],[40.83,"고령자","글자 크기 조절"],[46.83,"고령자","고령자 전용 간편 화면"],[52.83,"보호자","보호자 홈 대시보드"],[59.33,"보호자","돌봄 인수인계"],[65.73,"보호자","살펴볼 요청과 이음 바통"],[74.23,"보호자","인수인계 수신 알림"],[80.23,"보호자","요청 처리 및 결과 공유"],[88.73,"보호자","열람 및 처리 이력 관리"],[94.73,"고령자","복약 기록과 오기록 정정"],[102.4,"고령자","음성 안내"],[115.9,"고령자","복약 시간 알림 수신"],[121.9,"보호자","주간 복약 현황"]];
+const v=document.getElementById('v'),list=document.getElementById('list');
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+list.innerHTML=C.map((c,i)=>`<li><button class="ch" data-i="${i}" type="button"><span class="t">${fmt(c[0])}</span><span class="tag">${c[1]}</span><span class="name">${c[2]}</span></button></li>`).join('');
+const btns=[...list.querySelectorAll('.ch')];
+list.addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;v.currentTime=C[b.dataset.i][0]+0.05;v.play().catch(()=>{});v.scrollIntoView({behavior:'smooth',block:'center'})});
+let cur=-1;
+v.addEventListener('timeupdate',()=>{let k=0;for(let i=0;i<C.length;i++)if(v.currentTime>=C[i][0])k=i;if(k!==cur){btns[cur]?.classList.remove('on');btns[k].classList.add('on');cur=k}});
+}
+</script>
+</body>
+</html>
